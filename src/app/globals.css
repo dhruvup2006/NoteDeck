@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  --bg: #FBF7F2;
+  --surface: #FFFFFF;
+  --border: #EADFD2;
+  --text-primary: #2A211B;
+  --text-secondary: #6B5D52;
+  --accent: #C2562F;
+  --accent-hover: #A04624;
+  --accent-tint: #FAE9E1;
+  --on-accent: #FFFFFF;
+  --focus-outer: #FBF7F2;
+  --doodle-stroke: rgba(42, 33, 27, 0.75);
+  --doodle-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171310;
+    --surface: #211B17;
+    --border: #352C25;
+    --text-primary: #F5EEE6;
+    --text-secondary: #B3A598;
+    --accent: #E8845F;
+    --accent-hover: #F0A082;
+    --accent-tint: #3A2218;
+    --on-accent: #171310;
+    --focus-outer: #171310;
+    --doodle-stroke: rgba(245, 238, 230, 0.7);
+    --doodle-accent: var(--accent);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #171310;
+  --surface: #211B17;
+  --border: #352C25;
+  --text-primary: #F5EEE6;
+  --text-secondary: #B3A598;
+  --accent: #E8845F;
+  --accent-hover: #F0A082;
+  --accent-tint: #3A2218;
+  --on-accent: #171310;
+  --focus-outer: #171310;
+  --doodle-stroke: rgba(245, 238, 230, 0.7);
+  --doodle-accent: var(--accent);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Optional subtle 2% noise texture over flat background */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, .font-heading {
+  font-family: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+@layer components {
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .button:hover:not(:disabled) {
+    border-color: var(--text-secondary);
+    background-color: var(--bg);
+  }
+
+  .button--ghost {
+    background-color: transparent;
+    border-color: var(--border);
+    color: var(--text-primary);
+  }
+
+  .button--ghost:hover:not(:disabled) {
+    background-color: var(--surface);
+    border-color: var(--text-secondary);
+  }
+
+  /* Single primary accent action per screen */
+  .button--primary {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+
+  .button--primary:hover:not(:disabled) {
+    border-color: var(--accent-hover);
+    background-color: var(--accent-hover);
+  }
+
+  .button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .field-input {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 15px;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .field-input::placeholder {
+    color: var(--text-secondary);
+  }
+
+  .field-input:hover {
+    border-color: var(--text-secondary);
+  }
+
+  .field-input option {
+    background-color: var(--surface);
+    color: var(--text-primary);
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Real 3D Flashcard Flip */
+.flip-scene {
+  perspective: 1400px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 400ms ease-out;
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face--back {
+  transform: rotateY(180deg);
+}
+
+/* Hand-drawn doodle motion */
+@keyframes doodle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes doodle-sand-fall {
+  0% {
+    stroke-dashoffset: 16;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.doodle-float-slow {
+  animation: doodle-float 7s ease-in-out infinite;
+}
+
+.doodle-float-medium {
+  animation: doodle-float 6s ease-in-out -2.2s infinite;
+}
+
+.doodle-float-late {
+  animation: doodle-float 8s ease-in-out -4.5s infinite;
+}
+
+.doodle-sand-stream {
+  stroke-dasharray: 4 4;
+  animation: doodle-sand-fall 1.2s linear infinite;
+}
+
+.doodle-hover-tilt {
+  transition: transform 280ms ease-out;
+}
+
+.doodle-hover-zone:hover .doodle-hover-tilt {
+  transform: rotate(3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .field-input,
+  .flip-card-inner,
+  .doodle-hover-tilt {
+    transition: none;
+  }
+
+  .doodle-float-slow,
+  .doodle-float-medium,
+  .doodle-float-late,
+  .doodle-sand-stream {
+    animation: none;
+  }
+
+  .doodle-hover-zone:hover .doodle-hover-tilt {
+    transform: none;
+  }
+}
