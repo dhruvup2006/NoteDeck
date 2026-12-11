@@ -49,8 +49,8 @@ export default function RootLayout({
         </main>
 
         <footer className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 border-t border-[var(--border)] px-4 py-6 sm:px-6">
-          <p className="text-[13px] text-[var(--text-secondary)]">
-            Built with Gemini
+          <p className="font-serif text-[14px] text-[var(--text-secondary)]">
+            NoteDeck
           </p>
           <div
             aria-hidden="true"
